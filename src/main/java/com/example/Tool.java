@@ -1,0 +1,19 @@
+package com.example;
+
+public enum   Tool {
+    DRAW("Draw"),
+    SELECT("Select"),
+    MOVE("Move"),
+    RESIZE("Resize"),
+    RECOLOR("Recolor");
+
+    private final String label;
+
+    Tool(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+}
