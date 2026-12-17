@@ -40,6 +40,7 @@ public class RectangleShape extends Shape {
         return ShapeType.RECTANGLE;
     }
 
+    // stretch: calculates the width and height.
     @Override
     public void stretch(double startX, double startY, double endX, double endY) {
         x = Math.min(startX, endX);

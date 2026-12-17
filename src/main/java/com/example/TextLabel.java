@@ -38,9 +38,12 @@ public class TextLabel implements Movable, Colorable {
     }
 
     public void draw(GraphicsContext gc) {
+        // this setup color
         gc.setFill(fillColor);
         gc.setStroke(strokeColor);
+        // set text stroke thickness
         gc.setLineWidth(0.5);
+        // this draw the text using configured color above
         gc.fillText(text, x, y);
         gc.strokeText(text, x, y);
     }

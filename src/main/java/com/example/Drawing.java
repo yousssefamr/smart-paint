@@ -69,15 +69,20 @@ public class Drawing {
     }
 
     public void save(File file) throws DrawingFileException {
+        // If the file doesn't exist, it creates it.
+        // If the file exists, it clears its old content.
         try (PrintWriter out = new PrintWriter(file)) {
             for (Shape s : shapes) {
+                // Save each shape on a separate line in the file.
                 out.println(s.toFileLine());
             }
-            if (out.checkError()) {   // PrintWriter does not throw, so we ask it
+            //	Checks if writing failed.
+            if (out.checkError()) {
                 throw new DrawingFileException("Could not write " + file.getName(),
                         new IOException("Write failed"));
             }
         } catch (IOException e) {
+            // Catches exceptions during file operations(opening or closing).
             throw new DrawingFileException("Could not save " + file.getName(), e);
         }
     }
@@ -86,7 +91,7 @@ public class Drawing {
     public ArrayList<String> open(File file) throws DrawingFileException {
         ArrayList<Shape> loaded = new ArrayList<>();
         ArrayList<String> errors = new ArrayList<>();
-
+        // Open the file for reading.
         try (Scanner input = new Scanner(file)) {
             int lineNumber = 0;
             while (input.hasNextLine()) {
@@ -103,15 +108,17 @@ public class Drawing {
                     errors.add(e.getMessage());
                 }
             }
-            if (input.ioException() != null) {   // Scanner hides read errors
+            // Checks for errors while reading.
+            if (input.ioException() != null) {
                 throw new DrawingFileException("Could not read " + file.getName(),
                         input.ioException());
             }
         } catch (IOException e) {
+            // Catches errors while opening the file.
             throw new DrawingFileException("Could not open " + file.getName(), e);
         }
 
-        shapes = loaded;   // replace the old drawing only after reading worked
+        shapes = loaded;
         return errors;
     }
 
@@ -144,7 +151,6 @@ public class Drawing {
             shape.setStrokeWidth(strokeWidth);
             return shape;
         } catch (IllegalArgumentException | InvalidShapeException e) {
-            // NumberFormatException is a kind of IllegalArgumentException
             throw new DrawingFileException("Bad line " + lineNumber + " in the file", e);
         }
     }

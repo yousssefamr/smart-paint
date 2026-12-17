@@ -47,6 +47,7 @@ public class TriangleShape extends Shape {
         return ShapeType.TRIANGLE;
     }
 
+    // stretch: calculates the width and height
     @Override
     public void stretch(double startX, double startY, double endX, double endY) {
         x = Math.min(startX, endX);

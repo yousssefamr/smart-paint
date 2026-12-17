@@ -37,7 +37,10 @@ public abstract class Shape implements Movable, Resizable, Colorable, Selectable
     // used while the mouse is dragged to create the shape
     public abstract void stretch(double startX, double startY, double endX, double endY);
 
-    // the size numbers of this shape, used for saving and checking
+    // returns the shape's dimensions as one array
+    // Circle: radius
+    // Rectangle/Ellipse/Triangle: width and height
+    // Line: dx and dy, where dx and dy are the differences between the line’s end point and start point
     public abstract double[] getSizes();
 
     public abstract void setSizes(double[] sizes);

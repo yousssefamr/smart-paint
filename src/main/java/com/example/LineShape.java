@@ -49,7 +49,7 @@ public class LineShape extends Shape {
     public ShapeType getType() {
         return ShapeType.LINE;
     }
-
+    // stretch: calculates the horizontal and vertical length between two points(start, end)
     @Override
     public void stretch(double startX, double startY, double endX, double endY) {
         dx = endX - startX;

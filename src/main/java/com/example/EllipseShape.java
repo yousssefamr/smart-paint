@@ -42,6 +42,7 @@ public class EllipseShape extends Shape {
         return ShapeType.ELLIPSE;
     }
 
+    // stretch: calculates the width and height from the mouse starting and ending points.
     @Override
     public void stretch(double startX, double startY, double endX, double endY) {
         x = Math.min(startX, endX);

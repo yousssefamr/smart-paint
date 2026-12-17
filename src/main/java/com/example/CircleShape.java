@@ -32,7 +32,7 @@ public class CircleShape extends Shape {
 
     @Override
     public double area() {
-        return Math.PI * radius * radius;
+        return Math.PI * Math.pow(radius, 2);
     }
 
     @Override
@@ -40,6 +40,7 @@ public class CircleShape extends Shape {
         return ShapeType.CIRCLE;
     }
 
+    // stretch: calculates the radius using the distance between the mouse starting point and ending point.
     @Override
     public void stretch(double startX, double startY, double endX, double endY) {
         double dx = endX - startX;
@@ -49,7 +50,7 @@ public class CircleShape extends Shape {
 
     @Override
     public double[] getSizes() {
-        return new double[] {radius};
+        return new double[]{radius};
     }
 
     @Override
